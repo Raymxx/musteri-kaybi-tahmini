@@ -1,0 +1,10 @@
+{% extends "taban.html" %}{% block baslik %}Yeni müşteri{% endblock %}{% block icerik %}
+<h1>Yeni müşteri</h1><p class="a">Müşteri veritabanına eklenir, model onu oradan okur ve tahminini geri yazar.</p>{% if hata %}<p class="hata">{{ hata }}</p>{% endif %}
+<div class="kutu"><form method="post" class="ızgara"><label>Cinsiyet<select name="cinsiyet"><option value="Female">Kadın</option><option value="Male" {{ 'selected' if f.cinsiyet=='Male' }}>Erkek</option></select></label>
+<label>Sözleşme<select name="sozlesme">{% for k,a in SOZLESME.items() %}<option value="{{ k }}" {{ 'selected' if f.sozlesme==k }}>{{ a }}</option>{% endfor %}</select></label>
+<label>Ödeme yöntemi<select name="odeme">{% for k,a in ODEME.items() %}<option value="{{ k }}" {{ 'selected' if f.odeme==k }}>{{ a }}</option>{% endfor %}</select></label>
+<label>Abonelik süresi (ay)<input type="number" name="abonelik_ay" min="0" max="1200" required value="{{ f.abonelik_ay }}"></label>
+<label>Aylık ücret ($)<input type="number" name="aylik_ucret" min="0" max="10000" step="0.01" required value="{{ f.aylik_ucret }}"></label>
+<fieldset><legend>Hizmetler</legend>{% for k,a in HIZMET.items() %}<label><input type="checkbox" name="hizmetler" value="{{ k }}" {{ 'checked' if f and k in f.getlist('hizmetler') }}> {{ a }}</label>{% endfor %}</fieldset>
+<fieldset><legend>Diğer</legend>{% for k,a in [('yasli','65 yaş üstü'),('partner','Partneri var'),('bakmakla_yukumlu','Bakmakla yükümlü olduğu kişi var'),('kagitsiz_fatura','Kağıtsız fatura')] %}<label><input type="checkbox" name="{{ k }}" value="1" {{ 'checked' if f.get(k) }}> {{ a }}</label>{% endfor %}</fieldset>
+<div><button>Kaydet ve tahmin et</button></div></form></div>{% endblock %}

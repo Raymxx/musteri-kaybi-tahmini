@@ -1,0 +1,7 @@
+{% extends "taban.html" %}{% block baslik %}Panel{% endblock %}{% block icerik %}
+<h1>Panel</h1><p class="a">Bu sayfadaki bütün sayılar PostgreSQL'den okunur.</p>
+<div class="sayilar"><div class="kutu">Puanlanan müşteri<strong>{{ ozet.toplam|tr }}</strong></div>
+{% for a,n in [('Yüksek',ozet.yuksek),('Orta',ozet.orta),('Düşük',ozet.dusuk)] %}<div class="kutu">{{ a }} risk<strong class="{{ a }}">{{ n|tr }}</strong></div>{% endfor %}</div>
+<div class="kutu"><h2>Model karşılaştırması (test kümesi)</h2><table><tr><th>Algoritma<th class="r">CV F1<th class="r">Accuracy<th class="r">Precision<th class="r">Recall<th class="r">F1<th class="r">ROC AUC<th></tr>
+{% for m in modeller|reverse %}<tr {% if m.aktif %}class="aktif"{% endif %}><td>{{ m.algoritma }}{% for k in ['cv_f1','accuracy','precision_','recall','f1','roc_auc'] %}<td class="r">{{ m[k]|tr(3) }}{% endfor %}<td>{{ 'Aktif' if m.aktif }}</tr>{% endfor %}</table></div>
+<div class="kutu"><h2>Sözleşme türüne göre gerçek ayrılma oranı</h2><table>{% for s in sozlesme %}<tr><td style="width:120px">{{ SOZLESME[s.ad] }}<td><div class="cubuk"><i style="width:{{ s.oran }}%"></i></div><td class="r" style="width:90px">%{{ s.oran|tr(1) }}<td class="r" style="width:140px">{{ s.n|tr }} müşteri</tr>{% endfor %}</table></div>{% endblock %}

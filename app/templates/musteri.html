@@ -1,0 +1,6 @@
+{% extends "taban.html" %}{% block baslik %}{{ m.musteri_id }}{% endblock %}{% block icerik %}
+<h1>{{ m.musteri_id }}</h1><p class="a">Tahmin, veritabanındaki tahminler tablosundan okundu.</p>
+{% if m.risk_skoru is not none %}<div class="sayilar"><div class="kutu">Risk skoru<strong class="{{ m.risk_seviyesi }}">{{ m.risk_skoru|tr(3) }}</strong></div><div class="kutu">Seviye<strong class="{{ m.risk_seviyesi }}">{{ m.risk_seviyesi }}</strong></div><div class="kutu">Model tahmini<strong>{{ 'Ayrılır' if m.tahmin else 'Kalır' }}</strong></div></div>{% endif %}
+<div class="kutu"><dl><dt>Sözleşme<dd>{{ SOZLESME[m.sozlesme] }}<dt>Ödeme<dd>{{ ODEME[m.odeme] }}<dt>Abonelik süresi<dd>{{ m.abonelik_ay }} ay<dt>Aylık ücret<dd>${{ m.aylik_ucret|tr(2) }}
+<dt>Hizmetler<dd>{% set h=[] %}{% for k,a in HIZMET.items() if m[k] %}{% set _=h.append(a) %}{% endfor %}{{ h|join(', ') or 'Yok' }}<dt>Gerçek sonuç<dd>{{ 'Bilinmiyor' if m.ayrildi is none else 'Ayrıldı' if m.ayrildi else 'Kaldı' }}
+{% if m.risk_skoru is not none %}<dt>Model<dd>{{ m.algoritma }} (koşu {{ m.kosu_id }})<dt>Küme<dd>{{ KUME[m.kume] }}<dt>Tahmin zamanı<dd>{{ m.tahmin_zamani.strftime('%d.%m.%Y %H:%M') }}{% endif %}</dl></div>{% endblock %}

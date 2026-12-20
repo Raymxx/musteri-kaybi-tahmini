@@ -1,0 +1,6 @@
+{% extends "taban.html" %}{% block baslik %}Müşteriler{% endblock %}{% block icerik %}
+<h1>Müşteriler</h1><p class="a">Ayrılma riski en yüksek 50 kayıt. Modelin hiç görmediği müşteriler için "Test" kümesini seç.</p>
+<form class="filtre"><label>Risk<select name="risk"><option value="">Hepsi</option>{% for r in ['Yüksek','Orta','Düşük'] %}<option {{ 'selected' if r==risk }}>{{ r }}</option>{% endfor %}</select></label>
+<label>Küme<select name="kume"><option value="">Hepsi</option>{% for k,a in KUME.items() %}<option value="{{ k }}" {{ 'selected' if k==kume }}>{{ a }}</option>{% endfor %}</select></label><button>Filtrele</button></form>
+<div class="kutu"><table><tr><th>Müşteri<th>Sözleşme<th class="r">Abonelik (ay)<th class="r">Aylık ücret ($)<th class="r">Risk skoru<th>Seviye<th>Küme<th>Gerçek sonuç</tr>
+{% for s in satirlar %}<tr><td><a href="{{ url_for('musteri',mid=s.musteri_id) }}">{{ s.musteri_id }}</a><td>{{ SOZLESME[s.sozlesme] }}<td class="r">{{ s.abonelik_ay }}<td class="r">{{ s.aylik_ucret|tr(2) }}<td class="r">{{ s.risk_skoru|tr(3) }}<td class="rz {{ s.risk_seviyesi }}">{{ s.risk_seviyesi }}<td>{{ KUME[s.kume] }}<td>{{ 'Bilinmiyor' if s.ayrildi is none else 'Ayrıldı' if s.ayrildi else 'Kaldı' }}</tr>{% else %}<tr><td colspan="8">Bu filtreye uyan müşteri yok.</tr>{% endfor %}</table></div>{% endblock %}

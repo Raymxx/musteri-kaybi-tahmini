@@ -1,0 +1,28 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      TZ: Europe/Istanbul
+      POSTGRES_DB: churn
+      POSTGRES_USER: churn
+      POSTGRES_PASSWORD: churn
+    ports: ["127.0.0.1:5432:5432"]
+    volumes: ["dbdata:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U churn -d churn"]
+      interval: 3s
+      retries: 20
+  app:
+    build: .
+    environment:
+      DB_HOST: db
+      DB_PORT: "5432"
+      DB_NAME: churn
+      DB_USER: churn
+      DB_PASSWORD: churn
+      APP_HOST: 0.0.0.0
+    ports: ["127.0.0.1:5000:5000"]
+    depends_on:
+      db: {condition: service_healthy}
+volumes:
+  dbdata:

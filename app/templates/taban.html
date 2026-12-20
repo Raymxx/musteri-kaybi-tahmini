@@ -1,0 +1,21 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block baslik %}{% endblock %} · Müşteri kaybı tahmini</title><style>
+:root{--m:#17324d;--v:#2563a6;--k:#b3372f;--o:#9a6200;--y:#2c7a4b;--g:#5b6775;--c:#dfe4ea}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 "Segoe UI",system-ui,sans-serif;color:#1c2733;background:#f5f7f9}
+nav{background:var(--m);color:#fff;padding:14px 32px;display:flex;gap:28px;align-items:center;flex-wrap:wrap}nav b{margin-right:auto}
+nav a{color:#d5e1ee;text-decoration:none}nav a.s,nav a:hover{color:#fff;text-decoration:underline;text-underline-offset:6px}
+main{max-width:1120px;margin:0 auto;padding:28px 24px}h1{font-size:26px;margin:0 0 4px}h2{font-size:18px;margin:0 0 12px}
+.a{color:var(--g);margin:0 0 22px}.kutu{background:#fff;border:1px solid var(--c);border-radius:8px;padding:20px;margin-bottom:20px;overflow-x:auto}
+.sayilar{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;margin-bottom:20px}.sayilar .kutu{margin:0}
+.sayilar strong{display:block;font-size:30px;line-height:1.2}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--c)}th{font-size:14px;color:var(--g);font-weight:600}.r{text-align:right}
+tr.aktif{background:#eaf2fa;font-weight:600}.Yüksek{color:var(--k)}.Orta{color:var(--o)}.Düşük{color:var(--y)}.rz{font-weight:600}
+.cubuk{background:#e9edf2;height:14px;border-radius:3px}.cubuk i{display:block;height:100%;background:var(--v);border-radius:3px}
+form.ızgara{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}label{display:block}
+select,input[type=number]{display:block;width:100%;font:inherit;padding:8px;border:1px solid #aab4bf;border-radius:5px;background:#fff;margin-top:4px}
+fieldset{grid-column:1/-1;border:1px solid var(--c);border-radius:6px;display:flex;flex-wrap:wrap;gap:8px 22px}
+button{font:inherit;font-weight:600;background:var(--v);color:#fff;border:0;border-radius:5px;padding:10px 20px;cursor:pointer}
+.filtre{display:flex;gap:16px;align-items:end;margin-bottom:18px;flex-wrap:wrap}.hata{color:var(--k);font-weight:600}a{color:var(--v)}
+dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 24px;margin:0}dt{color:var(--g)}dd{margin:0}</style></head><body>
+<nav><b>Müşteri kaybı tahmini</b>{% for u,a in [('panel','Panel'),('musteriler','Müşteriler'),('yeni','Yeni müşteri')] %}<a href="{{ url_for(u) }}" {% if request.endpoint==u %}class="s"{% endif %}>{{ a }}</a>{% endfor %}</nav>
+<main>{% block icerik %}{% endblock %}</main></body></html>
